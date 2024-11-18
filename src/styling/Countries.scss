@@ -1,0 +1,18 @@
+.countries-container {
+    margin: 15px;
+
+    .search-bar {
+        width: 100%; // Full width
+        padding: 10px; // Add padding for comfort
+        margin-bottom: 15px; // Space below
+        border: 1px solid #ccc; // Light gray border
+        border-radius: 5px; // Rounded corners
+        font-size: 16px; // Font size
+        transition: border-color 0.3s; // Smooth border color transition
+
+        &:focus {
+            outline: none; // Remove default focus outline
+            border-color: #007bff; // Change border color on focus
+        }
+    }
+}
