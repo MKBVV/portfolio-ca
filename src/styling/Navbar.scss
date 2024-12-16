@@ -1,26 +1,55 @@
+/* Navbar.scss */
+
+/* Base navbar styling */
 .navbar {
-    background-color: #d7d7d7; 
-    padding: 10px; 
-    
-    .navbar-links {
-        font-size:  larger;
-        font-weight: bold;
-        display: flex; 
-        justify-content: space-around; 
-        align-items: center; 
-
-        .nav-link {
-            margin-left: 7.5px;
-            margin-right: 7.5px;
-            color: rgb(0, 0, 0); 
-            text-decoration: none; 
-            padding: 10px;
-            border-radius: 5px; 
-
-            &:hover {
-                background-color: rgba(255, 255, 255, 0.2); 
-                transition: background-color 0.3s; 
-            }
-        }
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 20px;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(45deg, #460404, #3d4d05, #074b27, #044f4d);
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite; /* Smooth gradient animation */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Create smooth animated gradient effect */
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
     }
-}
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  /* Styling for navbar links */
+  .navbar-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 1.2rem;
+  }
+  
+  .nav-link {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+  }
+  
