@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import Projects from "./pages/Project";
 import Countries from "./pages/Countries";
 import SingleCountry from "./pages/SingleCountry";
 import CountriesByCurrency from "./components/CountriesByCurrency";
@@ -32,6 +33,9 @@ const App = () => {
       <Route path={"/"} element={<Home/>} />
       <Route path={"/about"} element={<About/>} />
       <Route path={"/contact"} element={<Contact/>} />
+      <Route path={"/project"} element={<Projects/>}/>
+      <Route path="/projects/countries" element={<Countries />} />
+
       <Route path={"/countries"} element={<Countries/>} />
       <Route path={"/redirect-example"} element={<RedirectExample/>} />
 

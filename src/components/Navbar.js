@@ -8,7 +8,7 @@ const Navbar = () => {
                 <Link className="nav-link" to="/">Home</Link>
                 <Link className="nav-link" to="/about">About</Link>
                 <Link className="nav-link" to="/contact">Contact</Link>
-                <Link className="nav-link" to="/countries">Countries</Link>
+                <Link className="nav-link" to="/project">Projects</Link>
             </div>
         </nav>
     );
