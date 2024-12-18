@@ -13,7 +13,7 @@ import CountriesByLanguage from "./components/CountriesByLanguage";
 import PageNotFound from './pages/PageNotFound';
 import RedirectExample from "./pages/RedirectExample";
 import 'bootstrap/dist/css/bootstrap.min.css';
-
+import GiphyViewerPage from "./pages/ReactGiphyViewer";
 
 import BooksIndex from "./pages/books/Index"
 import BooksShow from "./pages/books/Show"
@@ -44,6 +44,8 @@ const App = () => {
       <Route path="/country/:name" element={<SingleCountry />} />
       <Route path="/currency/:currencyCode" element={<CountriesByCurrency />} />
       <Route path="/language/:languageCode" element={<CountriesByLanguage />} />
+
+      <Route path="/projects/giphy-viewer" element={<GiphyViewerPage />} />  
 
       <Route path={"/*"} element={<PageNotFound/>} />
     </Routes>

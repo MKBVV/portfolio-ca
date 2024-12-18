@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import "../styling/Project.scss";
 import { Link } from "react-router-dom";
+import TodoList from "../components/TodoList";
+import GiphyViewer from "../components/GiphyViewer"; // Adjust the path accordingly
 
 const PasswordChecker = () => {
   const [password, setPassword] = useState("");
@@ -41,6 +43,7 @@ const PasswordChecker = () => {
 const Projects = () => {
   const [currentVideo, setCurrentVideo] = useState(null);
   const [showPasswordChecker, setShowPasswordChecker] = useState(false);
+  const [showTodoListDemo, setShowTodoListDemo] = useState(false);
 
   return (
     <div className="projects">
@@ -140,6 +143,44 @@ const Projects = () => {
                 </div>
 
                 {showPasswordChecker && <PasswordChecker />}
+              </div>
+            </div>
+          </div>
+
+          {/* Project 5: Todo List */}
+          <div className="col-md-6 col-lg-4 project-card">
+            <div className="card">
+              <div className="card-body">
+                <h3 className="card-title">To-Do List</h3>
+                <p className="card-text">
+                  A simple To-Do list with the ability to add, mark as done, and delete tasks.
+                </p>
+                <div className="project-links">
+                  <button
+                    onClick={() => setShowTodoListDemo(true)}
+                    className="btn btn-primary project-link"
+                  >
+                    Show Demo
+                  </button>
+                </div>
+                {showTodoListDemo && <TodoList />}
+              </div>
+            </div>
+          </div>
+
+          {/* Project 6: Giphy Viewer */}
+          <div className="col-md-6 col-lg-4 project-card">
+            <div className="card">
+              <div className="card-body">
+                <h3 className="card-title">Giphy Viewer</h3>
+                <p className="card-text">
+                  A fun project to view trending, random, and search gifs from the Giphy API.
+                </p>
+                <div className="project-links">
+                  <Link to="/projects/giphy-viewer" className="btn btn-primary project-link">
+                    View Demo
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
