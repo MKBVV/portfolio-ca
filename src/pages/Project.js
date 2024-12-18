@@ -1,9 +1,46 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import "../styling/Project.scss";
+import { Link } from "react-router-dom";
+
+const PasswordChecker = () => {
+  const [password, setPassword] = useState("");
+  const [password2, setPassword2] = useState("");
+
+  const getColor = (textLength) => {
+    if (textLength < 6) return "red";
+    if (textLength > 10) return "green";
+    return "orange";
+  };
+
+  return (
+    <div className="password-checker-demo mt-3">
+      <div className="password-fields">
+        <input
+          id="password"
+          type="text"
+          placeholder="Enter Password"
+          className="password-input"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          style={{ color: getColor(password.length) }}
+        />
+        <input
+          id="password2"
+          type="text"
+          placeholder="Confirm Password"
+          className="password-input"
+          value={password2}
+          onChange={(e) => setPassword2(e.target.value)}
+          style={{ color: getColor(password2.length) }}
+        />
+      </div>
+    </div>
+  );
+};
 
 const Projects = () => {
   const [currentVideo, setCurrentVideo] = useState(null);
+  const [showPasswordChecker, setShowPasswordChecker] = useState(false);
 
   return (
     <div className="projects">
@@ -81,6 +118,28 @@ const Projects = () => {
                     Watch Demo
                   </button>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Project 4: Password Checker */}
+          <div className="col-md-6 col-lg-4 project-card">
+            <div className="card">
+              <div className="card-body">
+                <h3 className="card-title">Password Checker</h3>
+                <p className="card-text">
+                  A simple password strength checker with color feedback based on password length, this represents Document Object Model webpage structure.
+                </p>
+                <div className="project-links">
+                  <button
+                    onClick={() => setShowPasswordChecker(true)}
+                    className="btn btn-primary project-link"
+                  >
+                    Show Demo
+                  </button>
+                </div>
+
+                {showPasswordChecker && <PasswordChecker />}
               </div>
             </div>
           </div>
