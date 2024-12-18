@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import "../styling/Project.scss";
 import { Link } from "react-router-dom";
 import TodoList from "../components/TodoList";
-import GiphyViewer from "../components/GiphyViewer"; // Adjust the path accordingly
 
 const PasswordChecker = () => {
   const [password, setPassword] = useState("");

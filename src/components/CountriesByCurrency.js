@@ -12,7 +12,7 @@ const CountriesByCurrency = () => {
         axios.get(`https://restcountries.com/v3.1/currency/${currencyCode}`)
             .then(res => setCountries(res.data))
             .catch(console.error);
-    }, []);
+    }, [currencyCode]);
 
     return (
         <div className="countries-container" style={{ marginLeft: '15px'}}>
