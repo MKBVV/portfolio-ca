@@ -11,8 +11,8 @@ const Projects = () => {
     {
       name: "React Router Example",
       description: "A demo app showcasing React Router basics.",
-      github: "https://github.com/MohammedChe/react-router-example",
-      route: "/projects/router-example", // Another example
+      github: "",
+      route: "", // Another example
     },
   ];
 

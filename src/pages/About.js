@@ -8,13 +8,16 @@ const About = () => {
         <div className="about-content text-center">
           <h1 className="about-heading">About Me</h1>
           <p className="about-text">
-            I'm Matthew, a Creative Computing student with a passion for creating beautiful and functional web applications.
+            I'm Matthew, a Creative Computing student with a passion for game development and front end development.
           </p>
           <p className="about-text">
-            I have experience in React.js, JavaScript, SCSS, and Firebase. My goal is to build solutions that make people's lives easier.
+            I have experience in React.js, JavaScript, SCSS, and Firebase, C#, Python, CSS, HTML and SQL.
           </p>
           <p className="about-text">
-            Outside of coding, I enjoy gaming, photography, and music.
+            My goal is to experience vast areas of the computer science industry to later focus on one area to specialise in. My previous projects represent my journey so far.
+          </p>
+          <p className="about-text">
+            Outside of coding, I enjoy video games, music and photography.
           </p>
         </div>
       </div>

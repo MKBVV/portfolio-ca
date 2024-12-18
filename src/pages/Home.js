@@ -1,5 +1,6 @@
 import React from 'react';
 import '../styling/Home.scss';
+import { Link } from 'react-router-dom';
 
 const Home = () => {
   return (
@@ -8,18 +9,19 @@ const Home = () => {
         <div className="intro-container text-center">
           <h1 className="main-heading">Welcome to My Portfolio</h1>
           <p className="sub-heading">
-            Hi, I'm Matthew, a passionate developer specializing in building modern, user-friendly web applications.
+            Hi, I'm Matthew, a Creative Computing student. This portfolio will contain contact information and access to preview some of my previous work.
           </p>
           <p className="cta-text">
             Feel free to explore my work and get in touch!
           </p>
-          <a href="#projects" className="cta-button">
+          <Link to="/project" className="cta-button">
             See My Projects
-          </a>
+          </Link>
         </div>
       </div>
     </div>
   );
 };
+
 
 export default Home;

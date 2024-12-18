@@ -32,7 +32,7 @@ const SingleCountry = () => {
     const currency = Object.values(country.currencies)[0];
 
     return (
-        <div className="single-country-container">
+        <div className="single-country-container" style={{ marginTop: '100px' }}>
             <Row className="country-card">
                 <Col md={4}>
                     <Image src={country.flags.png} alt={`${country.name.common}'s flag`} fluid className="country-flag" />

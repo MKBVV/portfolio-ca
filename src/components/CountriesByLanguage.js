@@ -15,7 +15,7 @@ const CountriesByLanguage = () => {
     }, [languageCode]);
 
     return (
-        <div style={{ marginLeft: '15px'}}>
+        <div className="countries-container" style={{ marginLeft: '15px'}}>
             <h2>Countries which speak {languageCode}</h2>
             <Row>
                 {countries.map((country, idx) => (
