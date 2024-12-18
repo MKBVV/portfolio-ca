@@ -4,21 +4,24 @@ import { Card, Row, Dropdown } from "react-bootstrap";
 import Search from "./Search";
 import ViewTrending from "./ViewTrending";
 import Random from "./Random";
+import '../styling/GiphyViewer.scss';
 
 const GIPHY_URL = "https://api.giphy.com/v1/gifs";
 const API_KEY = "mz12TZAlHwSltUweur2regemzN8AwC2j";
 
 const GifCard = (props) => {
   return (
-    <Card style={{ maxHeight: "20rem" }}>
+    <Card className="gif-card">
       <Card.Img
         variant="top"
         src={props.image}
-        className="object-fit-cover h-75 pt-2"
+        className="gif-image"
       />
       <Card.Body>
-        <Card.Title>
-          <a href={props.url}>{props.title}</a>
+        <Card.Title className="gif-title">
+          <a href={props.url} target="_blank" rel="noopener noreferrer">
+            {props.title}
+          </a>
         </Card.Title>
       </Card.Body>
     </Card>
@@ -32,30 +35,19 @@ const LimitDropDown = (props) => {
     setLimit(Number(eventKey));
   };
 
-  // This eventKey attribute is specific to the Dropdown.Item component
-  // Not just normal HTML attributes
-  // If it were normal HTML, instead of onSelect, we could use the onChange event
   return (
-    <Dropdown onSelect={handleSelect}>
+    <Dropdown onSelect={handleSelect} className="limit-dropdown">
       <Dropdown.Toggle variant="success">Result Limit</Dropdown.Toggle>
-
       <Dropdown.Menu>
-        <Dropdown.Item eventKey={20} href="#/action-1">
-          15
-        </Dropdown.Item>
-        <Dropdown.Item eventKey={40} href="#/action-2">
-          20
-        </Dropdown.Item>
-        <Dropdown.Item eventKey={60} href="#/action-3">
-          25
-        </Dropdown.Item>
-        <Dropdown.Item eventKey={80} href="#/action-4">
-          30
-        </Dropdown.Item>
+        <Dropdown.Item eventKey={20}>15</Dropdown.Item>
+        <Dropdown.Item eventKey={40}>20</Dropdown.Item>
+        <Dropdown.Item eventKey={60}>25</Dropdown.Item>
+        <Dropdown.Item eventKey={80}>30</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
   );
 };
+
 const GiphyViewer = () => {
   const [gifs, setGifs] = useState([]);
   const [limit, setLimit] = useState(20);
@@ -72,14 +64,14 @@ const GiphyViewer = () => {
   }, [limit]);
 
   return (
-    <>
-      <Row className="align-items-center" md={4}>
+    <div className="giphy-viewer">
+      <Row className="giphy-controls">
         <Search setGifs={setGifs} />
         <ViewTrending setGifs={setGifs} />
         <Random setGifs={setGifs} />
         <LimitDropDown setLimit={setLimit} />
       </Row>
-      <Row xs={1} md={2} lg={3} className="g-4">
+      <Row xs={1} md={2} lg={3} className="giphy-cards">
         {gifs.map((gif) => (
           <GifCard
             key={gif.id}
@@ -89,7 +81,7 @@ const GiphyViewer = () => {
           />
         ))}
       </Row>
-    </>
+    </div>
   );
 };
 

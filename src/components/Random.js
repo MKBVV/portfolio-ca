@@ -1,5 +1,6 @@
-import axios from "axios";
 import { Button } from "react-bootstrap";
+import axios from "axios";
+import '../styling/GiphyViewer.scss';
 
 const Random = (props) => {
   const setGifs = props.setGifs;
@@ -11,8 +12,6 @@ const Random = (props) => {
     axios
       .get(`${GIPHY_URL}/random?api_key=${API_KEY}`)
       .then((response) => {
-        // I've wrapped this in an array, because we're using the .map() method in GiphyViewer.js
-        // It expects an array, so we'll give it one.
         setGifs([response.data.data]);
       })
       .catch((error) => {
@@ -21,7 +20,7 @@ const Random = (props) => {
   };
 
   return (
-    <div className="my-4">
+    <div className="random-button">
       <Button className="ms-2" variant="primary" onClick={getRandom}>
         Random
       </Button>

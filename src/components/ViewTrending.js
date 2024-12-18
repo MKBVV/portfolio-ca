@@ -1,5 +1,6 @@
-import axios from "axios";
 import { Button } from "react-bootstrap";
+import axios from "axios";
+import '../styling/GiphyViewer.scss';
 
 const ViewTrending = (props) => {
   const setGifs = props.setGifs;
@@ -19,7 +20,7 @@ const ViewTrending = (props) => {
   };
 
   return (
-    <div className="my-4">
+    <div className="trending-button">
       <Button className="ms-2" variant="primary" onClick={getTrending}>
         Trending
       </Button>

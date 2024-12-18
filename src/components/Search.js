@@ -1,6 +1,7 @@
-import axios from "axios";
 import { useState } from "react";
+import axios from "axios";
 import { Button } from "react-bootstrap";
+import '../styling/GiphyViewer.scss';
 
 const Search = (props) => {
   const setGifs = props.setGifs;
@@ -40,12 +41,14 @@ const Search = (props) => {
   };
 
   return (
-    <div className="my-4">
+    <div className="search-bar">
       <input
         onKeyUp={handleKeyUp}
         type="text"
         value={searchTerm}
         onChange={handleChange}
+        placeholder="Search GIFs"
+        className="search-input"
       />
       <Button className="ms-2" variant="primary" onClick={handleClick}>
         Search

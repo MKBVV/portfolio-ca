@@ -1,10 +1,12 @@
 import React from "react";
-import GiphyViewer from "../components/GiphyViewer"; 
+import GiphyViewer from "../components/GiphyViewer";
+import '../styling/GiphyViewer.scss';
+
 const GiphyViewerPage = () => {
   return (
     <div className="giphy-viewer-page">
-      <h2>Giphy Viewer Demo</h2>
-      <GiphyViewer />  
+      <h2 className="page-title"></h2>
+      <GiphyViewer />
     </div>
   );
 };
